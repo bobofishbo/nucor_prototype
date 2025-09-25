@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nucor Steel Bar Configurator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Left Sidebar Configuration Panel -->
+  <div class="sidebar">
+    <div class="logo-section">
+      <h1 class="logo">NUCOR</h1>
+      <p class="subtitle">Steel Beam Configurator</p>
+    </div>
+
+    <div class="config-section">
+      <h3>Beam Specifications</h3>
+      
+      <div class="input-group">
+        <label for="beam-size">I-Beam Size</label>
+        <select id="beam-size">
+          <option value="W4x13">W4x13 (4" x 4")</option>
+          <option value="W6x15" selected>W6x15 (6" x 4")</option>
+          <option value="W8x18">W8x18 (8" x 5.25")</option>
+          <option value="W10x22">W10x22 (10" x 5.75")</option>
+          <option value="W12x26">W12x26 (12" x 6.5")</option>
+          <option value="W14x30">W14x30 (14" x 6.75")</option>
+          <option value="W16x36">W16x36 (16" x 7")</option>
+          <option value="W18x40">W18x40 (18" x 7.5")</option>
+          <option value="W21x44">W21x44 (21" x 8.25")</option>
+          <option value="W24x55">W24x55 (24" x 9")</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="length">Length (feet)</label>
+        <input type="range" id="length" min="8" max="60" step="2" value="20">
+        <span class="value" id="length-value">20 ft</span>
+      </div>
+
+      <div class="input-group">
+        <label for="grade">Steel Grade</label>
+        <select id="grade">
+          <option value="A36">ASTM A36 (Standard)</option>
+          <option value="A572">ASTM A572 (High Strength)</option>
+          <option value="A992">ASTM A992 (Structural)</option>
+          <option value="4140">AISI 4140 (Alloy)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="finish">Surface Finish</label>
+        <select id="finish">
+          <option value="hot-rolled">Hot Rolled</option>
+          <option value="cold-finished">Cold Finished</option>
+          <option value="galvanized">Galvanized</option>
+          <option value="painted">Painted</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" min="1" max="1000" value="1">
+      </div>
+    </div>
+
+    <div class="controls-section">
+      <h3>View Controls</h3>
+      
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="show-wireframe" checked>
+          Show Wireframe
+        </label>
+      </div>
+
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="auto-rotate" checked>
+          Auto Rotate
+        </label>
+      </div>
+
+      <button class="reset-btn" id="reset-view">Reset View</button>
+    </div>
+
+    <div class="action-section">
+      <button class="render-btn" id="render-bar">🔄 RENDER BEAM</button>
+    </div>
+
+    <div class="info-section">
+      <h3>Specifications</h3>
+      <div class="spec-item">
+        <span>Weight:</span>
+        <span id="weight-display">42.7 lbs</span>
+      </div>
+      <div class="spec-item">
+        <span>Volume:</span>
+        <span id="volume-display">1.57 ft³</span>
+      </div>
+      <div class="spec-item">
+        <span>Surface Area:</span>
+        <span id="surface-area-display">15.7 ft²</span>
+      </div>
+    </div>
+
+    <div class="action-section">
+      <button class="primary-btn" id="get-quote">Get Quote</button>
+      <button class="secondary-btn" id="save-config">Save Configuration</button>
+    </div>
+  </div>
+
+  <!-- Main 3D Viewer -->
+  <div class="viewer-container">
+    <div class="viewer-header">
+      <h2>3D Preview</h2>
+      <div class="viewer-info">
+        <span id="bar-info">Steel Beam - W6x15 × 20 ft - A36</span>
+      </div>
+    </div>
+    <div id="three-container"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
